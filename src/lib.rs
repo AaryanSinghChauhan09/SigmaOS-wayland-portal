@@ -219,4 +219,34 @@ mod tests {
         assert_eq!(r1, PortalResponse::NotificationPosted { id: 1 });
         assert_eq!(r2, PortalResponse::NotificationPosted { id: 2 });
     }
+
+    // Arrange: broker, send Critical-urgency notification
+    // Act: handle returns NotificationPosted
+    // Assert: response is NotificationPosted (critical urgency is accepted)
+    #[test]
+    fn test_critical_urgency_notification_accepted_aaa() {
+        let mut broker = PortalBroker::new();
+        let req = PortalRequest::Notification {
+            summary: "Security alert".to_string(),
+            body: "Boot integrity failed".to_string(),
+            urgency: Urgency::Critical,
+        };
+        let resp = broker.handle(req).unwrap();
+        assert!(matches!(resp, PortalResponse::NotificationPosted { .. }));
+    }
+
+    // Arrange: broker, send ScreenCapture for Window source
+    // Act: handle returns CaptureSession token
+    // Assert: token is non-empty
+    #[test]
+    fn test_screen_capture_window_returns_token_aaa() {
+        let mut broker = PortalBroker::new();
+        let req = PortalRequest::ScreenCapture { source_type: CaptureSource::Window };
+        let resp = broker.handle(req).unwrap();
+        if let PortalResponse::CaptureSession { token } = resp {
+            assert!(!token.is_empty());
+        } else {
+            panic!("expected CaptureSession");
+        }
+    }
 }
