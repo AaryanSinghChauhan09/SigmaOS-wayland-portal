@@ -1,0 +1,8 @@
+[component]
+name = "wayland-portal"
+version = "0.1.0"
+category = "desktop"
+description = "Sandboxed desktop portal for file chooser, notifications, and screen capture"
+maintainer = "AaryanSinghChauhan09"
+license = "GPL-3.0-or-later"
+rolling = true
