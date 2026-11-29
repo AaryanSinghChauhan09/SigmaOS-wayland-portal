@@ -26,9 +26,7 @@ pub enum PortalRequest {
         urgency: Urgency,
     },
     /// Request a screen capture session.
-    ScreenCapture {
-        source_type: CaptureSource,
-    },
+    ScreenCapture { source_type: CaptureSource },
     /// Request clipboard read access.
     ClipboardRead,
 }
@@ -112,14 +110,10 @@ impl PortalBroker {
                 self.next_notification_id += 1;
                 Ok(PortalResponse::NotificationPosted { id })
             }
-            PortalRequest::ScreenCapture { .. } => {
-                Ok(PortalResponse::CaptureSession {
-                    token: format!("sigma-capture-{}", self.next_notification_id),
-                })
-            }
-            PortalRequest::ClipboardRead => {
-                Ok(PortalResponse::ClipboardContent(String::new()))
-            }
+            PortalRequest::ScreenCapture { .. } => Ok(PortalResponse::CaptureSession {
+                token: format!("sigma-capture-{}", self.next_notification_id),
+            }),
+            PortalRequest::ClipboardRead => Ok(PortalResponse::ClipboardContent(String::new())),
         }
     }
 }
@@ -241,7 +235,9 @@ mod tests {
     #[test]
     fn test_screen_capture_window_returns_token_aaa() {
         let mut broker = PortalBroker::new();
-        let req = PortalRequest::ScreenCapture { source_type: CaptureSource::Window };
+        let req = PortalRequest::ScreenCapture {
+            source_type: CaptureSource::Window,
+        };
         let resp = broker.handle(req).unwrap();
         if let PortalResponse::CaptureSession { token } = resp {
             assert!(!token.is_empty());
