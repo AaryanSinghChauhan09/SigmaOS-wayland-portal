@@ -5,9 +5,7 @@
 //! response as JSON. `--socket PATH` is accepted for forward compatibility;
 //! a persistent D-Bus-activated daemon is future work.
 
-use sigmaos_wayland_portal::{
-    CaptureSource, PortalBroker, PortalRequest, Urgency,
-};
+use sigmaos_wayland_portal::{CaptureSource, PortalBroker, PortalRequest, Urgency};
 use std::env;
 use std::path::PathBuf;
 use std::process::exit;
@@ -37,7 +35,9 @@ fn parse_source(s: &str) -> Result<CaptureSource, String> {
         "monitor" => Ok(CaptureSource::Monitor),
         "window" => Ok(CaptureSource::Window),
         "region" => Ok(CaptureSource::Region),
-        other => Err(format!("invalid capture source '{other}' (monitor|window|region)")),
+        other => Err(format!(
+            "invalid capture source '{other}' (monitor|window|region)"
+        )),
     }
 }
 
@@ -96,11 +96,17 @@ fn main() {
                     }
                     i += 1;
                 }
-                PortalRequest::Notification { summary, body, urgency }
+                PortalRequest::Notification {
+                    summary,
+                    body,
+                    urgency,
+                }
             }
             "chooser" => {
                 if args.len() < 2 {
-                    return Err("usage: sigma-portal chooser <title> [--multiple] [--filter EXT]...".into());
+                    return Err(
+                        "usage: sigma-portal chooser <title> [--multiple] [--filter EXT]...".into(),
+                    );
                 }
                 let title = args[1].clone();
                 let mut multiple = false;
@@ -120,7 +126,11 @@ fn main() {
                     }
                     i += 1;
                 }
-                PortalRequest::FileChooser { title, multiple, filters }
+                PortalRequest::FileChooser {
+                    title,
+                    multiple,
+                    filters,
+                }
             }
             "capture" => {
                 if args.len() != 2 {
