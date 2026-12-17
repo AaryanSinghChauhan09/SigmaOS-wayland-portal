@@ -4,3 +4,7 @@
 - Keep PortalBroker::handle() pure — no actual I/O in tests.
 - 6+ AAA tests minimum.
 - All new PortalRequest variants must be documented in README.md.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-wayland-portal-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
