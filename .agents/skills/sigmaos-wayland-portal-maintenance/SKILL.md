@@ -1,6 +1,6 @@
 ---
 name: sigmaos-wayland-portal-maintenance
-description: Maintain SigmaOS-wayland-portal (system): Sandboxed desktop portal for file chooser, notifications, and screen capture
+description: "Maintain SigmaOS-wayland-portal (system): Sandboxed desktop portal for file chooser, notifications, and screen capture"
 ---
 
 # SigmaOS-wayland-portal Maintenance & Parity Skill
