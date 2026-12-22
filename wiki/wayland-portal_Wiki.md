@@ -6,7 +6,7 @@ Sandboxed desktop portal for file chooser, notifications, and screen capture
 
 SigmaOS-wayland-portal is a SigmaOS component. **Category:** desktop
 
-**Provides:** (none declared)
+**Provides:** `sigma-portal`, `sigmaos-wayland-portal`
 
 **Depends on:** (none)
 

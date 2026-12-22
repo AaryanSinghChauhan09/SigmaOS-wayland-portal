@@ -7,5 +7,9 @@ maintainer = "AaryanSinghChauhan09"
 license = "GPL-3.0-or-later"
 rolling = true
 
+[contract]
+provides = ["sigma-portal", "sigmaos-wayland-portal"]
+depends_on = []
+
 [maturity]
 status = "implemented"
