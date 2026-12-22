@@ -3,7 +3,7 @@ name = "sigmaos_wayland_portal"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS Wayland Portal — sandboxed desktop portal for file chooser, notifications, and screen capture"
+description = "Sandboxed desktop portal for file chooser, notifications, and screen capture"
 
 [lib]
 path = "src/lib.rs"
