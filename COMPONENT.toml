@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-wayland-portal"
 version = "0.1.0"
-category = "desktop"
+category = "Display Server"
 description = "Sandboxed desktop portal for file chooser, notifications, and screen capture"
 maintainer = "AaryanSinghChauhan09"
 language = "rust"
