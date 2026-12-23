@@ -12,4 +12,4 @@ provides = ["sigma-portal", "sigmaos-wayland-portal"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
