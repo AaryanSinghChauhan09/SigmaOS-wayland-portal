@@ -1,9 +1,9 @@
 # SigmaOS-wayland-portal
 
 - **Description:** Sandboxed desktop portal for file chooser, notifications, and screen capture
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~413 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigma-portal`, `sigmaos-wayland-portal`
 
 ## CLI
