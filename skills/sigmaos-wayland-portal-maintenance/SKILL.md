@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-wayland-portal` code, tests, manifest
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | None declared |
+| **Provides** | "sigma-portal", "sigmaos-wayland-portal" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
